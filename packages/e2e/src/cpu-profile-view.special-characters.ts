@@ -3,7 +3,7 @@ import { openCpuProfile } from './_cpuProfileTestUtils.ts'
 
 export const name = 'cpu-profile-view.special-characters'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   const profile = JSON.stringify({
     nodes: [
       {
@@ -17,12 +17,12 @@ export const test: Test = async (api) => {
       },
     ],
   })
-  await openCpuProfile(api, 'special-characters', profile)
+  await openCpuProfile({ Command, FileSystem, Main }, 'special-characters', profile)
 
-  const functionName = api.Locator('.CpuProfileFunctionName')
-  const location = api.Locator('.CpuProfileLocationCell')
-  const scripts = api.Locator('.CpuProfileView script')
-  await api.expect(functionName).toHaveText('<script>alert("x")</script> 🚀')
-  await api.expect(location).toHaveText('src/你好<&>.js:5:3')
-  await api.expect(scripts).toHaveCount(0)
+  const functionName = Locator('.CpuProfileFunctionName')
+  const location = Locator('.CpuProfileLocationCell')
+  const scripts = Locator('.CpuProfileView script')
+  await expect(functionName).toHaveText('<script>alert("x")</script> 🚀')
+  await expect(location).toHaveText('src/你好<&>.js:5:3')
+  await expect(scripts).toHaveCount(0)
 }

@@ -3,7 +3,7 @@ import { openCpuProfile } from './_cpuProfileTestUtils.ts'
 
 export const name = 'cpu-profile-view.multiple-roots'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   const profile = JSON.stringify({
     endTime: 2000,
     nodes: [
@@ -14,10 +14,12 @@ export const test: Test = async (api) => {
     startTime: 0,
     timeDeltas: [2000],
   })
-  await openCpuProfile(api, 'multiple-roots', profile)
+  await openCpuProfile({ Command, FileSystem, Main }, 'multiple-roots', profile)
 
-  const functions = api.Locator('.CpuProfileFunctionName')
-  await api.expect(functions).toHaveCount(2)
-  await api.expect(functions.nth(0)).toHaveText('main-thread')
-  await api.expect(functions.nth(1)).toHaveText('worker-thread')
+  const functions = Locator('.CpuProfileFunctionName')
+  await expect(functions).toHaveCount(2)
+  const firstFunction = functions.nth(0)
+  await expect(firstFunction).toHaveText('main-thread')
+  const selectedFunction = functions.nth(1)
+  await expect(selectedFunction).toHaveText('worker-thread')
 }

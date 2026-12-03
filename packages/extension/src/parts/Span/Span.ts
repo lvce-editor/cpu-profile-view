@@ -1,8 +1,5 @@
-import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
-import type { TreeNode } from '../TreeNode/TreeNode.ts'
-import { element } from '../Element/Element.ts'
-import { textNode } from '../TextNode/TextNode.ts'
+import { text, VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 
-export const span = (className: string, value: string): TreeNode => {
-  return element(VirtualDomElements.Span, { className }, [textNode(value)])
+export const span = (className: string, value: string): readonly VirtualDomNode[] => {
+  return [{ childCount: 1, className, type: VirtualDomElements.Span }, text(value)]
 }

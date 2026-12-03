@@ -3,7 +3,7 @@ import { expectCpuProfileError } from './_cpuProfileTestUtils.ts'
 
 export const name = 'cpu-profile-view.error-invalid-children'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   const profile = JSON.stringify({
     nodes: [
       { callFrame: { functionName: '(root)', url: '' }, children: [2, 'not-an-id'], id: 1 },
@@ -11,7 +11,7 @@ export const test: Test = async (api) => {
     ],
   })
   await expectCpuProfileError(
-    api,
+    { Command, expect, FileSystem, Locator, Main },
     'invalid-children',
     profile,
     'CPU profile node 1 children must contain only integer node ids',

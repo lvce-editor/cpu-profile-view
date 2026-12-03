@@ -1,8 +1,5 @@
-import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
-import type { TreeNode } from '../TreeNode/TreeNode.ts'
-import { element } from '../Element/Element.ts'
-import { textNode } from '../TextNode/TextNode.ts'
+import { text, VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 
-export const renderHeaderCell = (label: string, className: string): TreeNode => {
-  return element(VirtualDomElements.Th, { className }, [textNode(label)])
+export const renderHeaderCell = (label: string, className: string): readonly VirtualDomNode[] => {
+  return [{ childCount: 1, className, type: VirtualDomElements.Th }, text(label)]
 }

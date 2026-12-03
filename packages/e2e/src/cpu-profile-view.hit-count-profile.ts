@@ -3,7 +3,7 @@ import { openCpuProfile } from './_cpuProfileTestUtils.ts'
 
 export const name = 'cpu-profile-view.hit-count-profile'
 
-export const test: Test = async (api) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   const profile = JSON.stringify({
     endTime: 6000,
     nodes: [
@@ -12,11 +12,12 @@ export const test: Test = async (api) => {
     ],
     startTime: 0,
   })
-  await openCpuProfile(api, 'hit-count', profile)
+  await openCpuProfile({ Command, FileSystem, Main }, 'hit-count', profile)
 
-  const summary = api.Locator('.CpuProfileSummary')
-  const functions = api.Locator('.CpuProfileFunctionName')
-  await api.expect(summary).toHaveText('6.00 ms total · 0 samples')
-  await api.expect(functions).toHaveCount(2)
-  await api.expect(functions.nth(1)).toHaveText('work')
+  const summary = Locator('.CpuProfileSummary')
+  const functions = Locator('.CpuProfileFunctionName')
+  await expect(summary).toHaveText('6.00 ms total · 0 samples')
+  await expect(functions).toHaveCount(2)
+  const selectedFunction = functions.nth(1)
+  await expect(selectedFunction).toHaveText('work')
 }

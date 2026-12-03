@@ -1,17 +1,19 @@
-import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
-import type { TreeNode } from '../TreeNode/TreeNode.ts'
+import { VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import type { VisibleRow } from '../VisibleRow/VisibleRow.ts'
-import { element } from '../Element/Element.ts'
 import { renderDisclosure } from '../RenderDisclosure/RenderDisclosure.ts'
 import { span } from '../Span/Span.ts'
 
-export const renderFunctionCell = (row: VisibleRow, expanded: boolean): TreeNode => {
-  const indentation = Array.from({ length: row.depth }, () =>
-    element(VirtualDomElements.Span, { className: 'CpuProfileIndent' }),
-  )
-  return element(VirtualDomElements.Td, { className: 'CpuProfileFunctionCell' }, [
+const indentNode: VirtualDomNode = { childCount: 0, className: 'CpuProfileIndent', type: VirtualDomElements.Span }
+
+export const renderFunctionCell = (row: VisibleRow, expanded: boolean): readonly VirtualDomNode[] => {
+  const indentation: VirtualDomNode[] = []
+  for (let index = 0; index < row.depth; index++) {
+    indentation.push(indentNode)
+  }
+  return [
+    { childCount: indentation.length + 2, className: 'CpuProfileFunctionCell', type: VirtualDomElements.Td },
     ...indentation,
-    renderDisclosure(row.node, expanded),
-    span('CpuProfileFunctionName', row.node.functionName),
-  ])
+    ...renderDisclosure(row.node, expanded),
+    ...span('CpuProfileFunctionName', row.node.functionName),
+  ]
 }

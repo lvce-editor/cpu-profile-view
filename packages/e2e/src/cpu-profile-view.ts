@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'cpu-profile-view.opens-profile'
+export const name = 'cpu-profile-view'
 
 export const profile = JSON.stringify({
   endTime: 10_000,
@@ -33,11 +33,11 @@ export const profile = JSON.stringify({
   timeDeltas: [2000, 3000, 1000, 4000],
 })
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   const temporaryDirectory = await FileSystem.getTmpDir()
   const uri = `${temporaryDirectory}/dashboard.cpuprofile`
   await FileSystem.writeFile(uri, profile)
-  await Workspace.setPath(temporaryDirectory)
+  await Command.execute('Workspace.setUri', temporaryDirectory)
 
   await Main.openUri(uri)
 
@@ -61,9 +61,10 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, W
   await expect(renderDashboardDisclosure).toBeVisible()
   // eslint-disable-next-line e2e/no-direct-click
   await renderDashboardDisclosure.click()
+  // eslint-disable-next-line e2e/no-sleep-command -- The pinned runner checks the row count before the asynchronous view render.
   await Command.execute('Timeout.sleep', 200)
   const calculatePointsFunction = functions.nth(2)
-  const mathLocation = Locator('text=math.js:30:1')
+  const mathLocation = Locator('.CpuProfileLocationCell', { hasText: 'math.js:30:1' })
   await expect(functions).toHaveCount(4)
   await expect(calculatePointsFunction).toHaveText('calculatePoints')
   await expect(mathLocation).toBeVisible()

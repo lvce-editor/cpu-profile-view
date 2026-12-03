@@ -17,12 +17,14 @@ const createProfile = (): string => {
   return JSON.stringify({ endTime: 1000, nodes, samples: [1], startTime: 0, timeDeltas: [1000] })
 }
 
-export const test: Test = async (api) => {
-  await openCpuProfile(api, 'large-depth', createProfile())
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
+  await openCpuProfile({ Command, FileSystem, Main }, 'large-depth', createProfile())
 
-  const rows = api.Locator('.CpuProfileTableRow')
-  const functionNames = api.Locator('.CpuProfileFunctionName')
-  await api.expect(rows).toHaveCount(2)
-  await api.expect(functionNames.nth(0)).toHaveText('depth1')
-  await api.expect(functionNames.nth(1)).toHaveText('depth2')
+  const rows = Locator('.CpuProfileTableRow')
+  const functionNames = Locator('.CpuProfileFunctionName')
+  await expect(rows).toHaveCount(2)
+  const firstFunctionName = functionNames.nth(0)
+  await expect(firstFunctionName).toHaveText('depth1')
+  const selectedFunctionName = functionNames.nth(1)
+  await expect(selectedFunctionName).toHaveText('depth2')
 }

@@ -17,7 +17,6 @@
     }
   ],
   "activation": ["onView:builtin.cpu-profile-view"],
-  "languages": [],
   "views": [
     {
       "id": "builtin.cpu-profile-view",

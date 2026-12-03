@@ -1,12 +1,11 @@
-import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
-import type { TreeNode } from '../TreeNode/TreeNode.ts'
-import { element } from '../Element/Element.ts'
+import { VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { formatPercentage, formatTime } from '../FormatTime/FormatTime.ts'
 import { span } from '../Span/Span.ts'
 
-export const renderTimeCell = (className: string, time: number, percentage: number): TreeNode => {
-  return element(VirtualDomElements.Td, { className }, [
-    span('CpuProfileTime', formatTime(time)),
-    span('CpuProfilePercentage', formatPercentage(percentage)),
-  ])
+export const renderTimeCell = (className: string, time: number, percentage: number): readonly VirtualDomNode[] => {
+  return [
+    { childCount: 2, className, type: VirtualDomElements.Td },
+    ...span('CpuProfileTime', formatTime(time)),
+    ...span('CpuProfilePercentage', formatPercentage(percentage)),
+  ]
 }
