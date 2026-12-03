@@ -61,6 +61,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main })
   await expect(renderDashboardDisclosure).toBeVisible()
   // eslint-disable-next-line e2e/no-direct-click
   await renderDashboardDisclosure.click()
+  // eslint-disable-next-line e2e/no-sleep-command -- The pinned runner checks the row count before the asynchronous view render.
+  await Command.execute('Timeout.sleep', 200)
   const calculatePointsFunction = functions.nth(2)
   const mathLocation = Locator('.CpuProfileLocationCell', { hasText: 'math.js:30:1' })
   await expect(functions).toHaveCount(4)

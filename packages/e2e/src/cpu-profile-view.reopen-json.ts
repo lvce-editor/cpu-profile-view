@@ -12,6 +12,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, Q
   await Main.openUri(uri)
 
   const reopenPromise = Command.execute('Main.reopenEditorWith')
+  // eslint-disable-next-line e2e/no-timeouts -- The pinned runner checks visibility before the asynchronous reopen picker has mounted.
+  await new Promise((resolve) => setTimeout(resolve, 500))
   const cpuProfileChoice = Locator('.QuickPickItem', { hasText: 'CPU Profile' })
   await expect(cpuProfileChoice).toBeVisible()
   await QuickPick.selectItem('CPU Profile')
