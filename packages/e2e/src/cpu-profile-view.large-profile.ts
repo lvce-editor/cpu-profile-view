@@ -6,9 +6,9 @@ export const name = 'cpu-profile-view.large-profile'
 const nodeCount = 20_000
 const sampleCount = 50_000
 
-const repeat = (value: number, count: number): readonly number[] => {
+const repeat = (value: number): readonly number[] => {
   const values: number[] = []
-  while (values.length < count) {
+  while (values.length < sampleCount) {
     values.push(value)
   }
   return values
@@ -32,19 +32,19 @@ const createProfile = (): string => {
   return JSON.stringify({
     endTime: sampleCount * 1000,
     nodes,
-    samples: repeat(2, sampleCount),
+    samples: repeat(2),
     startTime: 0,
-    timeDeltas: repeat(1000, sampleCount),
+    timeDeltas: repeat(1000),
   })
 }
 
-export const test: Test = async (api) => {
-  await openCpuProfile(api, 'large', createProfile())
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
+  await openCpuProfile({ Command, FileSystem, Main }, 'large', createProfile())
 
-  const view = api.Locator('.CpuProfileView')
-  const rows = api.Locator('.CpuProfileTableRow')
-  const summary = api.Locator('.CpuProfileSummary')
-  await api.expect(view).toBeVisible()
-  await api.expect(summary).toHaveText('50.00 s total · 50000 samples')
-  await api.expect(rows).toHaveCount(2)
+  const view = Locator('.CpuProfileView')
+  const rows = Locator('.CpuProfileTableRow')
+  const summary = Locator('.CpuProfileSummary')
+  await expect(view).toBeVisible()
+  await expect(summary).toHaveText('50.00 s total · 50000 samples')
+  await expect(rows).toHaveCount(2)
 }

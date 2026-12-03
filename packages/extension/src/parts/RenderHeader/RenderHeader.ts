@@ -1,14 +1,13 @@
-import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+import { text, VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import type { CpuProfileViewState } from '../CpuProfileViewInstance/CpuProfileViewInstance.ts'
-import type { TreeNode } from '../TreeNode/TreeNode.ts'
-import { element } from '../Element/Element.ts'
 import { formatTime } from '../FormatTime/FormatTime.ts'
-import { textNode } from '../TextNode/TextNode.ts'
+import { title } from '../UiStrings/UiStrings.ts'
 
-export const renderHeader = (state: Readonly<CpuProfileViewState>): TreeNode => {
+const headerNode: VirtualDomNode = { childCount: 2, className: 'CpuProfileHeader', type: VirtualDomElements.Header }
+const titleNode: VirtualDomNode = { childCount: 1, className: 'CpuProfileTitle', type: VirtualDomElements.Div }
+const summaryNode: VirtualDomNode = { childCount: 1, className: 'CpuProfileSummary', type: VirtualDomElements.Div }
+
+export const renderHeader = (state: Readonly<CpuProfileViewState>): readonly VirtualDomNode[] => {
   const summary = `${formatTime(state.profile.duration)} total · ${state.profile.sampleCount} samples`
-  return element(VirtualDomElements.Header, { className: 'CpuProfileHeader' }, [
-    element(VirtualDomElements.Div, { className: 'CpuProfileTitle' }, [textNode('CPU Profile')]),
-    element(VirtualDomElements.Div, { className: 'CpuProfileSummary' }, [textNode(summary)]),
-  ])
+  return [headerNode, titleNode, text(title), summaryNode, text(summary)]
 }

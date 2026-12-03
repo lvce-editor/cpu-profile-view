@@ -21,11 +21,12 @@ const createProfile = (): string => {
   return JSON.stringify({ endTime: 1000, nodes, samples: [2], startTime: 0, timeDeltas: [1000] })
 }
 
-export const test: Test = async (api) => {
-  await openCpuProfile(api, 'many-rows', createProfile())
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
+  await openCpuProfile({ Command, FileSystem, Main }, 'many-rows', createProfile())
 
-  const rows = api.Locator('.CpuProfileTableRow')
-  const functionNames = api.Locator('.CpuProfileFunctionName')
-  await api.expect(rows).toHaveCount(1001)
-  await api.expect(functionNames.nth(1000)).toHaveText('row1000')
+  const rows = Locator('.CpuProfileTableRow')
+  const functionNames = Locator('.CpuProfileFunctionName')
+  await expect(rows).toHaveCount(1001)
+  const selectedFunctionName = functionNames.nth(1000)
+  await expect(selectedFunctionName).toHaveText('row1000')
 }
