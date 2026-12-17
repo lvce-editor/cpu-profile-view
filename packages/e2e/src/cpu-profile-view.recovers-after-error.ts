@@ -4,12 +4,7 @@ import { expectCpuProfileError, openCpuProfile } from './_cpuProfileTestUtils.ts
 export const name = 'cpu-profile-view.recovers-after-error'
 
 export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
-  await expectCpuProfileError(
-    { Command, expect, FileSystem, Locator, Main },
-    'broken-first',
-    '{',
-    'CPU profile is not valid JSON',
-  )
+  await expectCpuProfileError({ Command, expect, FileSystem, Locator, Main }, 'broken-first', '{', 'CPU profile is not valid JSON')
 
   const profile = JSON.stringify({
     endTime: 1000,

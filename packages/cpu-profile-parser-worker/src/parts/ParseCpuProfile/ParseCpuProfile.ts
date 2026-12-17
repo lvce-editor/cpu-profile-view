@@ -89,10 +89,7 @@ const parseTimeDeltas = (value: unknown): readonly number[] => {
   if (value === undefined) {
     return []
   }
-  if (
-    !Array.isArray(value) ||
-    value.some((delta) => typeof delta !== 'number' || !Number.isFinite(delta) || delta < 0)
-  ) {
+  if (!Array.isArray(value) || value.some((delta) => typeof delta !== 'number' || !Number.isFinite(delta) || delta < 0)) {
     throw new Error('CPU profile timeDeltas must contain only non-negative finite numbers')
   }
   return value
@@ -133,11 +130,7 @@ const getElapsedDuration = (profile: Readonly<Record<string, unknown>>): number 
   return (endTime - startTime) / 1000
 }
 
-const getSampleDurations = (
-  sampleCount: number,
-  timeDeltas: readonly unknown[],
-  elapsedDuration: number,
-): readonly number[] => {
+const getSampleDurations = (sampleCount: number, timeDeltas: readonly unknown[], elapsedDuration: number): readonly number[] => {
   const fallback = sampleCount === 0 ? 0 : elapsedDuration / sampleCount
   return Array.from({ length: sampleCount }, (_, index) => {
     const delta = readNonNegativeNumber(timeDeltas[index]) / 1000
@@ -145,12 +138,7 @@ const getSampleDurations = (
   })
 }
 
-const addToNodeAndAncestors = (
-  id: number,
-  duration: number,
-  parentById: ReadonlyMap<number, number>,
-  totals: Map<number, number>,
-): void => {
+const addToNodeAndAncestors = (id: number, duration: number, parentById: ReadonlyMap<number, number>, totals: Map<number, number>): void => {
   const visited = new Set<number>()
   let current: number | undefined = id
   while (current !== undefined && !visited.has(current)) {

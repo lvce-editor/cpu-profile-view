@@ -3,11 +3,11 @@ import { profile } from './cpu-profile-view.ts'
 
 export const name = 'cpu-profile-view.reopen-json'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, QuickPick }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, QuickPick, Workspace }) => {
   const temporaryDirectory = await FileSystem.getTmpDir()
   const uri = `${temporaryDirectory}/dashboard.json`
   await FileSystem.writeFile(uri, profile)
-  await Command.execute('Workspace.setUri', temporaryDirectory)
+  await Workspace.setUri(temporaryDirectory)
 
   await Main.openUri(uri)
 

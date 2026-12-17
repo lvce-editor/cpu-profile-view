@@ -10,10 +10,5 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Main })
       { callFrame: { functionName: 'two', url: '' }, children: [1], id: 2 },
     ],
   })
-  await expectCpuProfileError(
-    { Command, expect, FileSystem, Locator, Main },
-    'cycle',
-    profile,
-    'CPU profile call tree contains a cycle',
-  )
+  await expectCpuProfileError({ Command, expect, FileSystem, Locator, Main }, 'cycle', profile, 'CPU profile call tree contains a cycle')
 }

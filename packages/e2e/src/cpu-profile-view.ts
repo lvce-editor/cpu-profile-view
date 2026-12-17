@@ -33,11 +33,11 @@ export const profile = JSON.stringify({
   timeDeltas: [2000, 3000, 1000, 4000],
 })
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, Workspace }) => {
   const temporaryDirectory = await FileSystem.getTmpDir()
   const uri = `${temporaryDirectory}/dashboard.cpuprofile`
   await FileSystem.writeFile(uri, profile)
-  await Command.execute('Workspace.setUri', temporaryDirectory)
+  await Workspace.setUri(temporaryDirectory)
 
   await Main.openUri(uri)
 
