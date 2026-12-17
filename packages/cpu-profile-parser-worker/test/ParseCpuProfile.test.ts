@@ -97,10 +97,7 @@ test.each([
   ],
   [createProfile({ timeDeltas: [1000] }), 'CPU profile timeDeltas length must match samples length'],
   [createProfile({ samples: [99, 3] }), 'CPU profile sample 99 references an unknown node'],
-  [
-    createProfile({ nodes: [{ callFrame: { functionName: 'one' }, children: [99], id: 1 }] }),
-    'CPU profile node 1 references unknown child node 99',
-  ],
+  [createProfile({ nodes: [{ callFrame: { functionName: 'one' }, children: [99], id: 1 }] }), 'CPU profile node 1 references unknown child node 99'],
   [
     createProfile({
       nodes: [
@@ -110,10 +107,7 @@ test.each([
     }),
     'CPU profile call tree contains a cycle',
   ],
-  [
-    createProfile({ nodes: [{ callFrame: { functionName: 'one' }, children: [1], id: 1 }] }),
-    'CPU profile node 1 cannot reference itself as a child',
-  ],
+  [createProfile({ nodes: [{ callFrame: { functionName: 'one' }, children: [1], id: 1 }] }), 'CPU profile node 1 cannot reference itself as a child'],
   [
     createProfile({
       nodes: [
@@ -133,10 +127,7 @@ test.each([
     }),
     'CPU profile node 1 children must contain only integer node ids',
   ],
-  [
-    createProfile({ nodes: [{ callFrame: { functionName: 'one', url: 42 }, id: 1 }] }),
-    'CPU profile node 1 callFrame.url must be a string',
-  ],
+  [createProfile({ nodes: [{ callFrame: { functionName: 'one', url: 42 }, id: 1 }] }), 'CPU profile node 1 callFrame.url must be a string'],
   [
     createProfile({ nodes: [{ callFrame: { functionName: 'one', lineNumber: -2 }, id: 1 }] }),
     'CPU profile node 1 callFrame.lineNumber must be an integer greater than or equal to -1',

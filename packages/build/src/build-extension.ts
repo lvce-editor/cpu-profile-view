@@ -6,13 +6,7 @@ import { root } from './root.ts'
 const extension = path.join(root, 'packages', 'extension')
 const outDirectory = path.join(extension, 'dist')
 const entryPoints = {
-  cpuProfileParserWorkerMain: path.join(
-    root,
-    'packages',
-    'cpu-profile-parser-worker',
-    'src',
-    'cpuProfileParserWorkerMain.ts',
-  ),
+  cpuProfileParserWorkerMain: path.join(root, 'packages', 'cpu-profile-parser-worker', 'src', 'cpuProfileParserWorkerMain.ts'),
   cpuProfileViewMain: path.join(extension, 'src', 'cpuProfileViewMain.ts'),
 }
 

@@ -5,13 +5,7 @@ import { root } from './root.ts'
 
 const extension = path.join(root, 'packages', 'extension')
 const entryPoints = {
-  cpuProfileParserWorkerMain: path.join(
-    root,
-    'packages',
-    'cpu-profile-parser-worker',
-    'src',
-    'cpuProfileParserWorkerMain.ts',
-  ),
+  cpuProfileParserWorkerMain: path.join(root, 'packages', 'cpu-profile-parser-worker', 'src', 'cpuProfileParserWorkerMain.ts'),
   cpuProfileViewMain: path.join(extension, 'src', 'cpuProfileViewMain.ts'),
 }
 const context = await esbuild.context({
@@ -30,11 +24,7 @@ await context.watch()
 
 const server = spawn(
   process.execPath,
-  [
-    path.join(root, 'node_modules', '@lvce-editor', 'server', 'bin', 'server.js'),
-    '--only-extension=packages/extension',
-    '--test-path=packages/e2e',
-  ],
+  [path.join(root, 'node_modules', '@lvce-editor', 'server', 'bin', 'server.js'), '--only-extension=packages/extension', '--test-path=packages/e2e'],
   {
     cwd: root,
     env: { ...process.env, PORT: process.env.PORT || '3000' },
