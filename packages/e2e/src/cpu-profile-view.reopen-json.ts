@@ -3,11 +3,12 @@ import { profile } from './cpu-profile-view.ts'
 
 export const name = 'cpu-profile-view.reopen-json'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, QuickPick, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, QuickPick }) => {
   const temporaryDirectory = await FileSystem.getTmpDir()
   const uri = `${temporaryDirectory}/dashboard.json`
   await FileSystem.writeFile(uri, profile)
-  await Workspace.setUri(temporaryDirectory)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', temporaryDirectory)
 
   await Main.openUri(uri)
 

@@ -45,9 +45,4 @@ export default defineConfig([
       'sonarjs/void-use': 'off',
     },
   },
-  {
-    // e2e/prefer-workspace-set-uri autofixes Command.execute("Workspace.setUri") to a Workspace fixture
-    // that the pinned @lvce-editor/test-with-playwright does not type (type-check fails), so the rule is off here.
-    rules: { 'e2e/prefer-workspace-set-uri': 'off' },
-  },
 ])

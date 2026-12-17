@@ -33,11 +33,12 @@ export const profile = JSON.stringify({
   timeDeltas: [2000, 3000, 1000, 4000],
 })
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Main, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Main }) => {
   const temporaryDirectory = await FileSystem.getTmpDir()
   const uri = `${temporaryDirectory}/dashboard.cpuprofile`
   await FileSystem.writeFile(uri, profile)
-  await Workspace.setUri(temporaryDirectory)
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
+  await Command.execute('Workspace.setUri', temporaryDirectory)
 
   await Main.openUri(uri)
 
