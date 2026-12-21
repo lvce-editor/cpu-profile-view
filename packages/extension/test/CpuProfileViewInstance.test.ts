@@ -69,12 +69,12 @@ test('reads the profile and expands call frames', async () => {
 
   await instance.handleEvent?.({ name: 'toggle:2', type: 'click' })
   expect(instance.render().some((node) => node.text === 'child')).toBe(true)
-  expect(instance.saveState()).toEqual({ expandedNodeIds: [1, 2], uri: '/workspace/test.cpuprofile' })
+  expect(instance.saveState()).toStrictEqual({ expandedNodeIds: [1, 2], uri: '/workspace/test.cpuprofile' })
 
   await instance.handleEvent?.({ name: 'toggle:2', type: 'click' })
   await instance.handleEvent?.({ name: 'toggle:nope', type: 'click' })
   await instance.handleEvent?.({ name: 'toggle:1', type: 'input' })
-  expect(instance.saveState()).toEqual({ expandedNodeIds: [1], uri: '/workspace/test.cpuprofile' })
+  expect(instance.saveState()).toStrictEqual({ expandedNodeIds: [1], uri: '/workspace/test.cpuprofile' })
   instance.dispose?.()
 })
 
@@ -90,7 +90,7 @@ test('restores saved state and saved uri', async () => {
 
   expect(readFile).toHaveBeenCalledWith('/saved.cpuprofile')
   expect(instance.render().some((node) => node.text === 'child')).toBe(true)
-  expect(instance.saveState()).toEqual({ expandedNodeIds: [1, 2], uri: '/saved.cpuprofile' })
+  expect(instance.saveState()).toStrictEqual({ expandedNodeIds: [1, 2], uri: '/saved.cpuprofile' })
 })
 
 test('supports a missing view context', async () => {
@@ -99,5 +99,5 @@ test('supports a missing view context', async () => {
   const instance = await createInstanceWithDependencies(undefined, { parseCpuProfile, readFile })
 
   expect(readFile).toHaveBeenCalledWith('')
-  expect(instance.saveState()).toEqual({ expandedNodeIds: [1], uri: '' })
+  expect(instance.saveState()).toStrictEqual({ expandedNodeIds: [1], uri: '' })
 })

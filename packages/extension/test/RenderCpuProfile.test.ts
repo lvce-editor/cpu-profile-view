@@ -55,7 +55,7 @@ const state: CpuProfileViewState = {
 
 test('renders summary, columns, and initially visible call frames', () => {
   const dom = render(state)
-  expect(dom[0]).toEqual({ childCount: 2, className: 'CpuProfileView', type: VirtualDomElements.Div })
+  expect(dom[0]).toStrictEqual({ childCount: 2, className: 'CpuProfileView', type: VirtualDomElements.Div })
   expect(dom.some((node) => node.text === '12.00 ms total · 3 samples')).toBe(true)
   expect(dom.some((node) => node.text === 'Self time')).toBe(true)
   expect(dom.some((node) => node.text === 'Total time')).toBe(true)

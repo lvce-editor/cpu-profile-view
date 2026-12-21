@@ -8,7 +8,6 @@ export const openCpuProfile = async (
   const temporaryDirectory = await FileSystem.getTmpDir()
   const uri = `${temporaryDirectory}/${fileName}.cpuprofile`
   await FileSystem.writeFile(uri, content)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
   await Command.execute('Workspace.setUri', temporaryDirectory)
   await Main.openUri(uri)
 }
@@ -22,7 +21,6 @@ export const expectCpuProfileError = async (
   const temporaryDirectory = await FileSystem.getTmpDir()
   const uri = `${temporaryDirectory}/${fileName}.cpuprofile`
   await FileSystem.writeFile(uri, content)
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright has no typed Workspace.setUri
   await Command.execute('Workspace.setUri', temporaryDirectory)
   await Main.openUri(uri)
   const error = Locator('.Viewlet.Error')

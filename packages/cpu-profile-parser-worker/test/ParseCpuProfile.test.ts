@@ -32,7 +32,7 @@ test('parses sample self time and ancestor total time', () => {
 
   expect(profile.duration).toBe(6)
   expect(profile.sampleCount).toBe(2)
-  expect(profile.rootIds).toEqual([1])
+  expect(profile.rootIds).toStrictEqual([1])
   expect(profile.nodes[0]).toMatchObject({ selfTime: 0, totalPercentage: 100, totalTime: 6 })
   expect(profile.nodes[1]).toMatchObject({
     location: 'app.js:10:5',
@@ -77,7 +77,7 @@ test('handles empty timing data and partial call frame locations', () => {
     }),
   )
   expect(profile.duration).toBe(0)
-  expect(profile.rootIds).toEqual([1, 2])
+  expect(profile.rootIds).toStrictEqual([1, 2])
   expect(profile.nodes[0]).toMatchObject({ location: 'app.js:3', selfPercentage: 0, totalPercentage: 0 })
 })
 
